@@ -10,8 +10,6 @@ export class AnimateOnScrollDirective implements OnInit {
   private platformId = inject(PLATFORM_ID); // <-- Inyectar el ID de la plataforma
 
   ngOnInit(): void {
-    // --- ¡ESTA ES LA CORRECCIÓN! ---
-    // Solo ejecuta este código si estamos en un navegador
     if (isPlatformBrowser(this.platformId)) {
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
